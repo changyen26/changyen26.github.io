@@ -83,6 +83,13 @@ td.hi{color:var(--acc);font-weight:700}
 .hon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:start}
 .hon>img{aspect-ratio:3/4;object-fit:cover;object-position:50% 80%;width:100%}
 @media(max-width:760px){.hon{grid-template-columns:minmax(0,1fr)}.hon>img{aspect-ratio:4/3;object-position:50% 70%}}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:36px}
+.core p{font-size:15px;color:var(--mute);margin:0}
+.core .panel:first-child{border-color:var(--acc);border-width:2px}
+.hbar{display:flex;align-items:center;gap:16px;margin-top:20px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none}
+.hbar img{width:72px;height:72px;object-fit:cover;object-position:50% 80%;border-radius:8px;flex:none}
+.hbar b{display:block}.hbar small{display:block;color:var(--mute);font-size:14px}
+.hbar:hover b{color:var(--acc)}
 footer{border-top:2px solid var(--ink)}
 @media(max-width:760px){.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);padding-left:16px}.path::before{width:2px;height:18%;top:0;left:-2px;animation-name:rund}.st{border-left:0;padding:0 0 18px;display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:center}.st::before{top:22px;left:-24px;width:14px;height:1px}.st svg{margin:0;grid-row:span 2}.proj{grid-template-columns:minmax(0,1fr)}}
 @keyframes rund{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
@@ -95,7 +102,7 @@ footer{border-top:2px solid var(--ink)}
   <div class="top">
     <div>
       <h1>謝長諺 Yen Hsieh</h1>
-      <p class="role">後端工程師｜物聯網 × 全端。從感測器、ESP32 到雲端 API 和網頁儀表板，整條自己做，也維運正式上線的系統。</p>
+      <p class="role">後端／物聯網工程師｜C/C++ 韌體 × 全端。從感測器、ESP32／STM32 韌體到雲端 API 和網頁儀表板，整條自己做，也維運正式上線的系統。</p>
     </div>
     <nav class="links" aria-label="連結">
       <a class="btn solid" href="https://github.com/changyen26">GitHub</a>
@@ -107,7 +114,7 @@ footer{border-top:2px solid var(--ink)}
 
   <div class="path" role="img" aria-label="從感測器到儀表板的資料流程">
     <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="14" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 22h36M10 30h36M22 14v24M34 14v24" stroke="currentColor" stroke-width="1"/><path d="M28 38v10M20 48h16" stroke="currentColor" stroke-width="2"/></svg><b>感測</b><span>風機、太陽能、溫溼度、光敏</span></div>
-    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="21" y="21" width="14" height="14" fill="#ff4f00"/><path d="M18 8v6M24 8v6M32 8v6M38 8v6M18 42v6M24 42v6M32 42v6M38 42v6M8 20h6M8 28h6M8 36h6M42 20h6M42 28h6M42 36h6" stroke="currentColor" stroke-width="2"/></svg><b>ESP32 韌體</b><span>追日控制、取樣、上傳</span></div>
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="21" y="21" width="14" height="14" fill="#ff4f00"/><path d="M18 8v6M24 8v6M32 8v6M38 8v6M18 42v6M24 42v6M32 42v6M38 42v6M8 20h6M8 28h6M8 36h6M42 20h6M42 28h6M42 36h6" stroke="currentColor" stroke-width="2"/></svg><b>C/C++ 韌體</b><span>ESP32、STM32：控制、取樣、上傳</span></div>
     <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 38a9 9 0 0 1 1-18 12 12 0 0 1 23 3 8 8 0 0 1-1 15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 30l4-4 4 4M28 26v10" stroke="#ff4f00" stroke-width="2.5" fill="none"/></svg><b>REST API</b><span>Flask、金鑰驗證、SSE 推播</span></div>
     <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="14" rx="14" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14v28c0 3 6 5 14 5s14-2 14-5V14M14 24c0 3 6 5 14 5s14-2 14-5M14 33c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>資料庫</b><span>MySQL、PostgreSQL</span></div>
     <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="12" width="44" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34l8-8 6 5 8-11 10 9" fill="none" stroke="#ff4f00" stroke-width="2.5"/><path d="M22 48h12M28 42v6" stroke="currentColor" stroke-width="2"/></svg><b>儀表板</b><span>React、TypeScript、手機版</span></div>
@@ -120,20 +127,18 @@ footer{border-top:2px solid var(--ink)}
     <div class="fig"><b>23 項</b><span>國內外競賽獎項</span></div>
     <div class="fig"><b>6 篇</b><span>研討會論文，含 IEEE</span></div>
   </div>
-</div></header>
 
-<section class="band honor" aria-label="榮耀時刻"><div class="wrap">
-  <div class="hon">
-    <img class="pic" src="img/honor-building.jpg" alt="2026 年 1 月 22 日於總統府前" loading="lazy">
-    <div>
-      <div class="tag"><i>榮耀時刻</i>　2026.01.22</div>
-      <h2>從實驗室，走到總統面前</h2>
-      <p>2025 年 11 月獲台灣國際發明得獎協會頒發「國際傑出發明家創新發明菁英獎」，2026 年 1 月 22 日以得主身分獲總統接見表揚。</p>
-      <p class="note">從大學專題拿下第一面 IIIC 國際發明金牌開始，累積 5 面國際發明金牌、4 項新型專利與 6 篇研討會論文。</p>
-      <img class="pic" src="img/honor-group.jpg" alt="2026 年 1 月 22 日獲總統接見表揚大合照" loading="lazy" style="margin-top:16px">
-    </div>
+  <div class="core">
+    <div class="panel"><div class="tag"><i>01</i>　嵌入式</div><h3>C/C++ 韌體</h3><p>ESP32、STM32 韌體開發：感測器取樣（I2C、類比）、伺服馬達控制、Wi-Fi 上傳；Arduino、PlatformIO。</p></div>
+    <div class="panel"><div class="tag"><i>02</i>　後端</div><h3>Python API 與資料庫</h3><p>Flask、FastAPI、Node.js（Fastify）；REST、JWT、SSE；MySQL、PostgreSQL；pytest 自動化測試。</p></div>
+    <div class="panel"><div class="tag"><i>03</i>　全端與維運</div><h3>上線、監控、備份</h3><p>React、TypeScript、Next.js；Docker 自管 VPS、Cloudflare、Sentry、每日備份與還原演練。</p></div>
   </div>
-</div></section>
+
+  <a class="hbar" href="#research">
+    <img src="img/honor-building.jpg" alt="" loading="lazy">
+    <span><b>2026.01.22 獲總統接見表揚</b><small>以「國際傑出發明家創新發明菁英獎」得主身分，累積 5 面國際發明金牌、4 項專利、6 篇論文</small></span>
+  </a>
+</div></header>
 
 <main class="band" id="projects" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
 
@@ -142,7 +147,7 @@ footer{border-top:2px solid var(--ink)}
       <div class="tag"><i>主打</i>　物聯網 × 全端　·　與工業設計系合作</div>
       <h2>EcoHelix 智慧農業風光互補發電</h2>
       <p>田間離網的風光互補發電裝置：螺旋形垂直軸風機加上會追日的太陽能板，供電給環境感測與無線模組。工設系團隊負責外觀與結構，<b>整套資訊系統由我開發</b>：雙軸追日、量測上傳、雲端後端、即時儀表板。</p>
-      <ul class="stack"><li>ESP32</li><li>INA219・BME280</li><li>Flask</li><li>SSE</li><li>PostgreSQL</li><li>React + TypeScript</li><li>pytest</li><li>Docker</li></ul>
+      <ul class="stack"><li>C/C++（ESP32）</li><li>INA219・BME280</li><li>Flask</li><li>SSE</li><li>PostgreSQL</li><li>React + TypeScript</li><li>pytest</li><li>Docker</li></ul>
       <ul class="pts">
         <li>4 顆光敏電阻比較亮度，2 顆伺服馬達調整方位與仰角，天黑自動回位</li>
         <li>伺服器用 Server-Sent Events 主動推送，儀表板不必輪詢；多台裝置、離線自動標示</li>
@@ -248,10 +253,11 @@ footer{border-top:2px solid var(--ink)}
   </section>
 
 
-  <section class="sec">
+  <section class="sec" id="research">
     <div class="tag">研究與發明</div>
     <h2>從感測材料到系統</h2>
     <div class="cols" style="margin-bottom:16px">
+      <figure style="margin:0"><img class="pic" src="img/honor-group.jpg" alt="2026 年 1 月 22 日獲總統接見表揚大合照" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2026.01.22 獲總統接見表揚</figcaption></figure>
       <figure style="margin:0"><img class="pic" src="img/award-iiic-2023.jpg" alt="2023 第 14 屆 IIIC 國際創新發明競賽金牌頒獎" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2023 第 14 屆 IIIC，第一面國際金牌</figcaption></figure>
       <figure style="margin:0"><img class="pic" src="img/award-itex-2026.jpg" alt="2026 第 37 屆 ITEX 頒獎典禮，朝陽代表團" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2026 第 37 屆 ITEX，朝陽團隊 2 金 2 銀</figcaption></figure>
     </div>
@@ -323,7 +329,7 @@ footer{border-top:2px solid var(--ink)}
     <div class="cols">
       <dl class="tl panel">
         <dt>2026.08–</dt><dd>曜穎股份有限公司　代表人<small>宮廟數位服務新創；教育部 U-start 創新創業計畫獲補助 50 萬元，第二階段入圍全國 41 隊複選</small></dd>
-        <dt>2025.08–</dt><dd>中山科學研究院產學計畫　助理研究員<small>電池標準設計研究</small></dd>
+        <dt>2025.08–</dt><dd>中山科學研究院產學計畫　助理研究員<small>電池標準設計研究；STM32 韌體開發（C/C++）</small></dd>
         <dt>2025.06–</dt><dd>國科會專題研究計畫　研究助理<small>奈米線陣列壓電感測器於機器人觸覺感知</small></dd>
         <dt>2025.09–2026.01</dt><dd>朝陽科技大學　教學助理</dd>
         <dt>2024.12–2026.01</dt><dd>朝陽科技大學產學中心　工讀生<small>協助辦理工作坊、帶學員分組討論</small></dd>
