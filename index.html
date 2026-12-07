@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>謝長諺 作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: an engineer's portfolio, calm and exact
+   IDEA a precision instrument's signal path: sensor → board → cloud → screen, read like a calibrated scale
+   PICTURE the signal path drawn large across the first screen, an orange pulse running sensor to dashboard
+   COLOUR aluminium #e9eaec ground, black ink, orange #ff4f00 pointer; night #141517
+   TYPE Geist 500/700 + Noto Sans TC
+   LAYOUT name and one-line role on top, signal path full width beneath; projects as wide bands with picture beside text; phone stacks title, path, cards */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#55595f,#a3a7ad);--line:light-dark(#c9cbcf,#33353a);--acc:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.role{font-size:19px;color:var(--mute);margin-top:12px;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* signal path */
+.path{margin-top:clamp(28px,4vw,48px);position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.path::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:18%;background:var(--acc);animation:run 4.5s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(560%)}}
+.st{padding:18px 14px 0 0;border-left:1px solid var(--line);padding-left:14px;position:relative}
+.st:first-child{border-left:0;padding-left:0}
+.st::before{content:"";position:absolute;top:-8px;left:-1px;width:1px;height:14px;background:var(--ink)}
+.st:first-child::before{left:0}
+.st svg{width:56px;height:56px;margin-bottom:10px}
+.st b{display:block;font-size:17px}
+.st span{color:var(--mute);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px 24px;margin-top:36px}
+.fig b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;font-weight:700;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.tag i{font-style:normal;color:var(--acc);font-weight:700}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;padding:0;list-style:none}
+.stack li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel)}
+ul.pts{margin:0 0 14px;padding-left:1.1em}
+ul.pts li{margin-bottom:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:12px}
+.shots img,.pic{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.shots .tall{height:100%;object-fit:cover}
+.note{font-size:13px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td.hi{color:var(--acc);font-weight:700}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.award{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.award dt{font-weight:700;white-space:nowrap}
+.award dd{margin:0;color:var(--mute)}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0}
+.tl dt{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap;padding-top:2px}
+.tl dd{margin:0}
+.tl dd small{display:block;color:var(--mute);font-size:14px}
+.sec{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.sec>h2{margin-top:0}
+.list td,.list th{text-align:left;white-space:normal;vertical-align:top}
+.list td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.list td:nth-child(3){white-space:nowrap}
+@media(max-width:700px){.list thead{display:none}.list,.list tbody,.list tr{display:block}.list tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.list td{border:0;padding:0}.list td:nth-child(3){white-space:normal}.list td:nth-child(2),.list td:nth-child(4){grid-column:1/-1}.list td:nth-child(4){color:var(--mute);font-size:14px}}
+.honor{border-top:1px solid var(--line)}
+.hon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:start}
+.hon>img{aspect-ratio:3/4;object-fit:cover;object-position:50% 80%;width:100%}
+@media(max-width:760px){.hon{grid-template-columns:minmax(0,1fr)}.hon>img{aspect-ratio:4/3;object-position:50% 70%}}
+footer{border-top:2px solid var(--ink)}
+@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);padding-left:16px}.path::before{width:2px;height:18%;top:0;left:-2px;animation-name:rund}.st{border-left:0;padding:0 0 18px;display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:center}.st::before{top:22px;left:-24px;width:14px;height:1px}.st svg{margin:0;grid-row:span 2}.proj{grid-template-columns:minmax(0,1fr)}}
+@keyframes rund{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr);gap:2px}.tl dd{margin-bottom:12px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.path::before{animation:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>謝長諺 Yen Hsieh</h1>
+      <p class="role">後端工程師｜物聯網 × 全端。從感測器、ESP32 到雲端 API 和網頁儀表板，整條自己做，也維運正式上線的系統。</p>
+    </div>
+    <nav class="links" aria-label="連結">
+      <a class="btn solid" href="https://github.com/changyen26">GitHub</a>
+      <a class="btn" href="#projects">看作品</a>
+      <a class="btn" href="#cv">經歷</a>
+      <a class="btn" href="#awards">獲獎</a>
+    </nav>
+  </div>
+
+  <div class="path" role="img" aria-label="從感測器到儀表板的資料流程">
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="14" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 22h36M10 30h36M22 14v24M34 14v24" stroke="currentColor" stroke-width="1"/><path d="M28 38v10M20 48h16" stroke="currentColor" stroke-width="2"/></svg><b>感測</b><span>風機、太陽能、溫溼度、光敏</span></div>
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="21" y="21" width="14" height="14" fill="#ff4f00"/><path d="M18 8v6M24 8v6M32 8v6M38 8v6M18 42v6M24 42v6M32 42v6M38 42v6M8 20h6M8 28h6M8 36h6M42 20h6M42 28h6M42 36h6" stroke="currentColor" stroke-width="2"/></svg><b>ESP32 韌體</b><span>追日控制、取樣、上傳</span></div>
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 38a9 9 0 0 1 1-18 12 12 0 0 1 23 3 8 8 0 0 1-1 15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 30l4-4 4 4M28 26v10" stroke="#ff4f00" stroke-width="2.5" fill="none"/></svg><b>REST API</b><span>Flask、金鑰驗證、SSE 推播</span></div>
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="14" rx="14" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14v28c0 3 6 5 14 5s14-2 14-5V14M14 24c0 3 6 5 14 5s14-2 14-5M14 33c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>資料庫</b><span>MySQL、PostgreSQL</span></div>
+    <div class="st"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="12" width="44" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34l8-8 6 5 8-11 10 9" fill="none" stroke="#ff4f00" stroke-width="2.5"/><path d="M22 48h12M28 42v6" stroke="currentColor" stroke-width="2"/></svg><b>儀表板</b><span>React、TypeScript、手機版</span></div>
+  </div>
+
+  <div class="figs">
+    <div class="fig"><b>5 面</b><span>國際發明金牌（IIIC、ITEX）</span></div>
+    <div class="fig"><b>4 項</b><span>新型專利獲證，2 項申請中</span></div>
+    <div class="fig"><b>1,500+</b><span>支 API（三套上線系統）</span></div>
+    <div class="fig"><b>23 項</b><span>國內外競賽獎項</span></div>
+    <div class="fig"><b>6 篇</b><span>研討會論文，含 IEEE</span></div>
+  </div>
+</div></header>
+
+<section class="band honor" aria-label="榮耀時刻"><div class="wrap">
+  <div class="hon">
+    <img class="pic" src="img/honor-building.jpg" alt="2026 年 1 月 22 日於總統府前" loading="lazy">
+    <div>
+      <div class="tag"><i>榮耀時刻</i>　2026.01.22</div>
+      <h2>從實驗室，走到總統面前</h2>
+      <p>2025 年 11 月獲台灣國際發明得獎協會頒發「國際傑出發明家創新發明菁英獎」，2026 年 1 月 22 日以得主身分獲總統接見表揚。</p>
+      <p class="note">從大學專題拿下第一面 IIIC 國際發明金牌開始，累積 5 面國際發明金牌、4 項新型專利與 6 篇研討會論文。</p>
+      <img class="pic" src="img/honor-group.jpg" alt="2026 年 1 月 22 日獲總統接見表揚大合照" loading="lazy" style="margin-top:16px">
+    </div>
+  </div>
+</div></section>
+
+<main class="band" id="projects" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
+
+  <section class="proj">
+    <div>
+      <div class="tag"><i>主打</i>　物聯網 × 全端　·　與工業設計系合作</div>
+      <h2>EcoHelix 智慧農業風光互補發電</h2>
+      <p>田間離網的風光互補發電裝置：螺旋形垂直軸風機加上會追日的太陽能板，供電給環境感測與無線模組。工設系團隊負責外觀與結構，<b>整套資訊系統由我開發</b>：雙軸追日、量測上傳、雲端後端、即時儀表板。</p>
+      <ul class="stack"><li>ESP32</li><li>INA219・BME280</li><li>Flask</li><li>SSE</li><li>PostgreSQL</li><li>React + TypeScript</li><li>pytest</li><li>Docker</li></ul>
+      <ul class="pts">
+        <li>4 顆光敏電阻比較亮度，2 顆伺服馬達調整方位與仰角，天黑自動回位</li>
+        <li>伺服器用 Server-Sent Events 主動推送，儀表板不必輪詢；多台裝置、離線自動標示</li>
+        <li>上傳需金鑰、輸入白名單與上限、開發端點預設關閉，11 個自動化測試</li>
+      </ul>
+      <a class="btn" href="https://github.com/changyen26/wind-solar-iot-monitor">GitHub 原始碼</a>
+    </div>
+    <div class="shots">
+      <img class="tall" src="img/ecohelix-exhibit.jpg" alt="EcoHelix 展場實體，螺旋風機上方裝太陽能板" loading="lazy">
+      <div style="display:grid;gap:12px">
+        <img src="img/dashboard.jpg" alt="即時儀表板：功率、風機與太陽能電壓、24 小時曲線" loading="lazy">
+        <img src="img/ecohelix.jpg" alt="EcoHelix 與追日太陽能板" loading="lazy" style="max-height:260px;object-fit:cover">
+      </div>
+    </div>
+  </section>
+
+  <section class="proj">
+    <div>
+      <div class="tag">物聯網 × 全端　·　醫療</div>
+      <h2>智慧醫療 IoT 監測系統</h2>
+      <p>刷 RFID 卡辨識身分，量測心率、血壓、體溫、血氧後上傳雲端，由規則式專家系統即時判斷風險並產生警報。病患看自己的趨勢，醫生在管理端看所有病患、處理警報。</p>
+      <ul class="stack"><li>RFID</li><li>Flask</li><li>JWT</li><li>SQLite</li><li>React</li><li>Chart.js</li><li>pytest</li></ul>
+      <ul class="pts">
+        <li>專家系統 19 條規則：單項（心率、血壓、體溫、血氧）、組合（心血管高風險、感染徵兆、休克風險）與趨勢判斷，每則警報附建議、解釋與信心度</li>
+        <li>權限分病患與醫生，病患只能看自己的資料；裝置上傳用金鑰，不回傳密碼雜湊</li>
+        <li>瀏覽器內建 IoT 裝置模擬器，模擬「刷卡 → 量測 → 上傳」完整流程；15 個自動化測試</li>
+      </ul>
+      <a class="btn" href="https://github.com/changyen26/smart-medical-iot-monitor">GitHub 原始碼</a>
+    </div>
+    <div style="display:grid;gap:12px">
+      <img class="pic" src="img/medical-user.jpg" alt="病患健康儀表板：即時生理參數、趨勢圖與健康警報" loading="lazy">
+      <img class="pic" src="img/medical-doctor.jpg" alt="醫生管理端：病患列表、心率與血壓趨勢、待處理警報" loading="lazy">
+    </div>
+  </section>
+
+  <section class="proj">
+    <div>
+      <div class="tag">後端　·　效能實驗</div>
+      <h2>Flask、FastAPI、Fastify 同一支 API 實測</h2>
+      <p>以一支真實規模的列表 API 為題（133 筆、約 340KB JSON），用三種框架寫出輸出逐字相同的版本，同機器、同資料庫，10／100／500 併發各跑 3 輪取中位數。</p>
+      <ul class="pts">
+        <li>瓶頸在回應資料量和資料庫：同一個 Flask，單筆每秒 1,143 次，列表只剩 78 次</li>
+        <li>FastAPI 預設寫法回大型 JSON 時卡住事件迴圈，比 Flask 慢 30%；改一行直接回 JSONResponse，吞吐 +50%</li>
+        <li>Fastify 單筆查詢是 Flask 的 12 倍，但記憶體用量多 6 倍</li>
+      </ul>
+      <a class="btn" href="https://github.com/changyen26/backend-framework-benchmark">GitHub 報告與程式</a>
+    </div>
+    <div>
+      <div class="panel scroll">
+        <table>
+          <thead><tr><th>每秒請求數（100 併發）</th><th>單筆</th><th>列表</th></tr></thead>
+          <tbody>
+            <tr><td>Flask</td><td>1,143</td><td>78</td></tr>
+            <tr><td>FastAPI</td><td>1,220</td><td>55</td></tr>
+            <tr><td>FastAPI 改一行</td><td>1,391</td><td>84</td></tr>
+            <tr><td>Fastify</td><td class="hi">13,666</td><td class="hi">158</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <img class="pic" src="img/bench-fastapi.jpg" alt="FastAPI 改一行前後的吞吐量比較" loading="lazy" style="margin-top:12px">
+    </div>
+  </section>
+
+  <section class="proj">
+    <div>
+      <div class="tag">全端　·　正式上線維運</div>
+      <h2>三套正式上線的全端系統</h2>
+      <p>從架構設計、開發、測試到部署維運一手包辦，善用 AI 協作加快開發。</p>
+      <ul class="pts">
+        <li><b>內部 ERP</b>（Flask、MySQL、React）：約 27 個模組、超過 500 支 API、近 1,000 個自動化測試</li>
+        <li><b>宮廟信仰平台</b>（共同開發）：一支 Flask 後端供三個 Next.js 前端，約 450 支 API</li>
+        <li><b>多品牌電商</b>：約 116 支 API、約 900 個測試，串接 LINE Pay 與電子發票</li>
+      </ul>
+    </div>
+    <div class="cols">
+      <div class="panel"><h3>品質與測試</h3><p class="note" style="margin:0">ERP 近 1,000、電商約 900 個自動化測試，合併前跑完整測試；資安測試、權限檢查、操作紀錄。</p></div>
+      <div class="panel"><h3>基礎設施</h3><p class="note" style="margin:0">Docker 部署於自管 VPS，前面接 Cloudflare；每日備份並定期做還原演練，Sentry 錯誤監控。</p></div>
+    </div>
+  </section>
+
+  <section class="proj">
+    <div>
+      <div class="tag">感測器研發　·　學校專題</div>
+      <h2>壓電複合材料感測器</h2>
+      <p>可彎曲的壓電薄膜做成撞擊感測器，塗覆在機身外殼偵測鳥擊與硬物撞擊，不增加機體負擔、不改變原結構。這是我的第一件發明，大學在高銘政、鄭煜輝老師指導下完成，已取得新型專利 M655946。</p>
+      <a href="https://n.yam.com/Article/20241203836138">媒體報導（2024-12-03）</a>
+    </div>
+    <dl class="award panel">
+      <dt>金牌</dt><dd>2023 第 14 屆 IIIC 國際創新發明競賽</dd>
+      <dt>銀獎</dt><dd>2024 第 17 屆創意好點子發想競賽</dd>
+      <dt>銀牌</dt><dd>2024 第 35 屆 ITEX 馬來西亞國際發明展</dd>
+      <dt>銀牌</dt><dd>2024 台灣創新技術博覽會發明競賽</dd>
+    </dl>
+  </section>
+
+  <section class="proj">
+    <div>
+      <div class="tag">物聯網　·　實體連網</div>
+      <h2>NFC：手機一碰就連上服務</h2>
+      <p>員工手機碰門口 NFC 貼紙即完成打卡（綁定裝置免登入、附位置紀錄）；平安符內嵌 NFC，一碰開啟個人頁。貼紙只寫一個網址，顯示什麼由伺服器決定，寫一次永遠不用重寫。</p>
+    </div>
+    <ul class="stack" style="align-self:center"><li>NTAG213</li><li>Flask REST API</li><li>MySQL</li><li>Next.js</li><li>LINE Login</li><li>地理位置驗證</li></ul>
+  </section>
+
+
+  <section class="sec">
+    <div class="tag">研究與發明</div>
+    <h2>從感測材料到系統</h2>
+    <div class="cols" style="margin-bottom:16px">
+      <figure style="margin:0"><img class="pic" src="img/award-iiic-2023.jpg" alt="2023 第 14 屆 IIIC 國際創新發明競賽金牌頒獎" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2023 第 14 屆 IIIC，第一面國際金牌</figcaption></figure>
+      <figure style="margin:0"><img class="pic" src="img/award-itex-2026.jpg" alt="2026 第 37 屆 ITEX 頒獎典禮，朝陽代表團" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2026 第 37 屆 ITEX，朝陽團隊 2 金 2 銀</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>研討會論文 6 篇</h3>
+        <dl class="tl">
+          <dt>2026.04</dt><dd>Structural and Photovoltaic Performance of Gd-Doped ZnO Thin Films for Dye-Sensitized Solar Cells<small>IEEE ICASI 2026・第 2 作者</small></dd>
+          <dt>2026.04</dt><dd>Comparison of Compact TiO2 Thin Films Prepared by Spray Pyrolysis and Sol-Gel Methods for Dye-Sensitized Solar Cell Applications<small>IEEE ICASI 2026・第 3 作者</small></dd>
+          <dt>2025.11</dt><dd>Solar-Powered Smart Agricultural Sensing Node System with Cloud-Based Visualization<small>iCAST 2025（IEEE）・第 3 作者</small></dd>
+          <dt>2025.05</dt><dd>Integrated Smart Agriculture Architecture Design and System Implementation Based on Modular Control and Environmental Monitoring Technology<small>DLT 2025・第 3 作者</small></dd>
+          <dt>2024.05</dt><dd>快速熱退火技術製備半導體氧化鋅薄膜之特性研究<small>DLT 2024・第 4 作者</small></dd>
+        </dl>
+        <p class="note" style="margin:12px 0 0">另 1 篇公共安全主題（IEEE ICASI 2026・第 3 作者），因相關專利申請中暫不列出。</p>
+      </div>
+      <div class="panel">
+        <h3>專利</h3>
+        <dl class="tl">
+          <dt>2026.04.01</dt><dd>M681540　抗輻射飛行載具寬頻微波吸收碳纖複合材料</dd>
+          <dt>2024.07.01</dt><dd>M657451　柔性複合材料奈米壓電發電機結構改良</dd>
+          <dt>2024.06.01</dt><dd>M656262　鐵電電容器整合場效電晶體</dd>
+          <dt>2024.05.21</dt><dd>M655946　壓電複合材料感測器</dd>
+          <dt>2026.05.13</dt><dd>申請中 115118710　電池膨脹暨熱失控預警系統及其控制方法</dd>
+          <dt>2026.05.13</dt><dd>申請中 115118711　微塑膠降解裝置</dd>
+        </dl>
+        <p class="note" style="margin:12px 0 0">前 4 項為新型專利、後 2 項為發明專利申請；專利權人皆為朝陽科技大學。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="awards">
+    <div class="tag">獲獎紀錄</div>
+    <h2>國內外競賽 23 項</h2>
+    <div class="panel scroll">
+      <table class="list">
+        <thead><tr><th>時間</th><th>競賽</th><th>名次</th><th>作品</th></tr></thead>
+        <tbody>
+            <tr><td class="d">2026.05</td><td>第 37 屆 ITEX 馬來西亞國際發明展</td><td class="hi">金牌</td><td>柔性壓電薄膜式鋰電膨脹與熱失控預警系統</td></tr>
+            <tr><td class="d">2026.05</td><td>第 37 屆 ITEX 馬來西亞國際發明展</td><td class="hi">金牌</td><td>清塑使者：光催化微塑膠智慧降解裝置</td></tr>
+            <tr><td class="d">2026.01</td><td>第 19 屆創意好點子發想競賽</td><td class="hi">金獎</td><td>UVC 飛彈尾焰偵測感測模組</td></tr>
+            <tr><td class="d">2026.01</td><td>第 19 屆創意好點子發想競賽</td><td class="">銀獎</td><td>結合無線偵測之壓電－RRAM 自供能衝擊記憶薄膜感測器</td></tr>
+            <tr><td class="d">2026.01</td><td>第 19 屆創意好點子發想競賽</td><td class="">銀獎</td><td>航太級負電容融合電晶體</td></tr>
+            <tr><td class="d">2026.01</td><td>第 19 屆創意好點子發想競賽</td><td class="">銅獎</td><td>柔性壓電薄膜式鋰電膨脹與熱失控預警裝置</td></tr>
+            <tr><td class="d">2026.01</td><td>第 19 屆創意好點子發想競賽</td><td class="">優選</td><td>雙面光催化微塑膠降解薄膜裝置</td></tr>
+            <tr><td class="d">2025.12</td><td>114 學年度朝陽 RICH 創業競賽（B 組創業提案）</td><td class="hi">冠軍</td><td>奕守Long：宮廟數位服務（團隊負責人）</td></tr>
+            <tr><td class="d">2025.12</td><td>2025 朝永續行競賽</td><td class="">第 3 名</td><td>從能量回收到永續未來：綠色感測行動</td></tr>
+            <tr><td class="d">2025.11</td><td>第 16 屆 IIIC 國際創新發明競賽</td><td class="hi">金牌</td><td>航太級鐵電電容整合場效電晶體</td></tr>
+            <tr><td class="d">2025.11</td><td>台灣國際發明得獎協會</td><td class="">國際傑出發明家創新發明菁英獎</td><td>2026.01.22 以得主身分獲總統接見</td></tr>
+            <tr><td class="d">2025.10</td><td>台灣創新技術博覽會發明競賽</td><td class="">銀牌</td><td>柔性複合材料奈米壓電發電機結構改良</td></tr>
+            <tr><td class="d">2025.08</td><td>第 7 屆綠點子國際發明暨設計競賽</td><td class="">評審特別獎</td><td>整合式柔性壓電感測與能量採集裝置</td></tr>
+            <tr><td class="d">2025.08</td><td>第 7 屆綠點子國際發明暨設計競賽</td><td class="">銅牌</td><td>整合式柔性壓電感測與能量採集裝置</td></tr>
+            <tr><td class="d">2025.05</td><td>第 36 屆 ITEX 馬來西亞國際發明展</td><td class="">銀牌</td><td>柔性複合材料奈米壓電發電機</td></tr>
+            <tr><td class="d">2025.01</td><td>113 學年度朝陽 RICH 創業競賽</td><td class="">佳作</td><td>創業提案</td></tr>
+            <tr><td class="d">2024.12</td><td>朝陽資通系實務專題成果競賽</td><td class="">佳作</td><td>智慧農業</td></tr>
+            <tr><td class="d">2024.11</td><td>第 15 屆 IIIC 國際創新發明競賽</td><td class="hi">金牌</td><td>低功耗非揮發性鐵電複合記憶體</td></tr>
+            <tr><td class="d">2024.10</td><td>台灣創新技術博覽會發明競賽</td><td class="">銀牌</td><td>壓電複合材料感測器</td></tr>
+            <tr><td class="d">2024.08</td><td>第 6 屆綠點子國際發明暨設計競賽</td><td class="">銅牌</td><td>低功耗負電容鐵電場效電晶體（物聯網應用）</td></tr>
+            <tr><td class="d">2024.05</td><td>第 35 屆 ITEX 馬來西亞國際發明展</td><td class="">銀牌</td><td>壓電複合材料航空撞擊壓力感測器</td></tr>
+            <tr><td class="d">2024.01</td><td>第 17 屆創意好點子發想競賽</td><td class="">銀獎</td><td>壓電複合材料應用於航空撞擊壓力感測器</td></tr>
+            <tr><td class="d">2023.11</td><td>第 14 屆 IIIC 國際創新發明競賽</td><td class="hi">金牌</td><td>壓電複合材料航空撞擊壓力感測器</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="cv">
+    <div class="tag">經歷</div>
+    <h2>學歷與工作</h2>
+    <div class="cols">
+      <dl class="tl panel">
+        <dt>2026.08–</dt><dd>曜穎股份有限公司　代表人<small>宮廟數位服務新創；教育部 U-start 創新創業計畫獲補助 50 萬元，第二階段入圍全國 41 隊複選</small></dd>
+        <dt>2025.08–</dt><dd>中山科學研究院產學計畫　助理研究員<small>電池標準設計研究</small></dd>
+        <dt>2025.06–</dt><dd>國科會專題研究計畫　研究助理<small>奈米線陣列壓電感測器於機器人觸覺感知</small></dd>
+        <dt>2025.09–2026.01</dt><dd>朝陽科技大學　教學助理</dd>
+        <dt>2024.12–2026.01</dt><dd>朝陽科技大學產學中心　工讀生<small>協助辦理工作坊、帶學員分組討論</small></dd>
+      </dl>
+      <dl class="tl panel">
+        <dt>2025.08–</dt><dd>朝陽科技大學　航空科技研究所　碩士班</dd>
+        <dt>大學</dt><dd>朝陽科技大學　資訊與通訊系<small>大二由修平科技大學轉入；指導教授高銘政、鄭煜輝，專題指導林子怡</small></dd>
+        <dt>U-start</dt><dd>教育部青年發展署 U-start 創新創業計畫<small>2026.04 第一階段獲選（全國 75 隊之一）補助 50 萬元；2026.10 第二階段通過初選，入圍全國 41 隊複選</small></dd>
+      </dl>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="tag">媒體報導</div>
+    <h2>研究走出實驗室之後</h2>
+    <dl class="tl panel">
+      <dt>2026.05.27</dt><dd>馬國ITEX展 朝陽科大奪2金2銀<small>工商時報</small></dd>
+      <dt>2026.05.25</dt><dd>朝陽科大展現跨域研發實力 馬來西亞國際發明展勇奪2金2銀<small>自由時報 A10</small></dd>
+      <dt>2025.05.31</dt><dd>朝陽科大展現創新研發實力 馬來西亞國際發明展勇奪3金1銀<small>中廣新聞網</small></dd>
+      <dt>2024.12.18</dt><dd>朝陽資訊學院畢業展 秀學子創新技術成果<small>經濟日報 C7</small></dd>
+      <dt>2024.12.03</dt><dd><a href="https://n.yam.com/Article/20241203836138">朝陽科大資訊週亮點：資通系學生創新作品斬獲國際四大獎項</a><small>威傳媒（本人受訪）</small></dd>
+      <dt>2024.05.24</dt><dd>馬來西亞發明展 朝陽科大獲佳績<small>工商時報</small></dd>
+    </dl>
+  </section>
+
+</div></main>
+
+<footer class="band"><div class="wrap top">
+  <div><h2 style="margin:0">一起把硬體接上雲端</h2></div>
+  <a class="btn solid" href="https://github.com/changyen26">github.com/changyen26</a>
+</div></footer>
+</body>
+</html>
