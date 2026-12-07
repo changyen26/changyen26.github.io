@@ -102,7 +102,7 @@ footer{border-top:2px solid var(--ink)}
   <div class="top">
     <div>
       <h1>謝長諺 Yen Hsieh</h1>
-      <p class="role">後端／物聯網工程師｜C/C++ 韌體 × 全端。從感測器、ESP32／STM32 韌體到雲端 API 和網頁儀表板，整條自己做，也維運正式上線的系統。</p>
+      <p class="role">後端／物聯網工程師｜C/C++ 韌體 × 全端。具備從感測器、ESP32／STM32 韌體、雲端 API 到網頁儀表板的端到端開發能力，並負責三套正式上線系統的維運。</p>
     </div>
     <nav class="links" aria-label="連結">
       <a class="btn solid" href="https://github.com/changyen26">GitHub</a>
@@ -129,14 +129,14 @@ footer{border-top:2px solid var(--ink)}
   </div>
 
   <div class="core">
-    <div class="panel"><div class="tag"><i>01</i>　嵌入式</div><h3>C/C++ 韌體</h3><p>ESP32、STM32 韌體開發：感測器取樣（I2C、類比）、伺服馬達控制、Wi-Fi 上傳；Arduino、PlatformIO。</p></div>
+    <div class="panel"><div class="tag"><i>01</i>　嵌入式</div><h3>C/C++ 韌體</h3><p>ESP32、STM32 韌體開發：感測器取樣（I2C、ADC）、伺服馬達控制、Wi-Fi 資料上傳；Arduino、PlatformIO。</p></div>
     <div class="panel"><div class="tag"><i>02</i>　後端</div><h3>Python API 與資料庫</h3><p>Flask、FastAPI、Node.js（Fastify）；REST、JWT、SSE；MySQL、PostgreSQL；pytest 自動化測試。</p></div>
-    <div class="panel"><div class="tag"><i>03</i>　全端與維運</div><h3>上線、監控、備份</h3><p>React、TypeScript、Next.js；Docker 自管 VPS、Cloudflare、Sentry、每日備份與還原演練。</p></div>
+    <div class="panel"><div class="tag"><i>03</i>　全端與維運</div><h3>部署、監控與備份</h3><p>React、TypeScript、Next.js；Docker 部署於自管 VPS、Cloudflare、Sentry 監控、每日備份與還原演練。</p></div>
   </div>
 
   <a class="hbar" href="#research">
     <img src="img/honor-building.jpg" alt="" loading="lazy">
-    <span><b>2026.01.22 獲總統接見表揚</b><small>以「國際傑出發明家創新發明菁英獎」得主身分，累積 5 面國際發明金牌、4 項專利、6 篇論文</small></span>
+    <span><b>2026.01.22 獲總統接見表揚</b><small>「國際傑出發明家創新發明菁英獎」得主；累計 5 面國際發明金牌、4 項專利、6 篇論文</small></span>
   </a>
 </div></header>
 
@@ -144,14 +144,14 @@ footer{border-top:2px solid var(--ink)}
 
   <section class="proj">
     <div>
-      <div class="tag"><i>主打</i>　物聯網 × 全端　·　與工業設計系合作</div>
+      <div class="tag"><i>主要專案</i>　物聯網 × 全端　·　與工業設計系合作</div>
       <h2>EcoHelix 智慧農業風光互補發電</h2>
-      <p>田間離網的風光互補發電裝置：螺旋形垂直軸風機加上會追日的太陽能板，供電給環境感測與無線模組。工設系團隊負責外觀與結構，<b>整套資訊系統由我開發</b>：雙軸追日、量測上傳、雲端後端、即時儀表板。</p>
+      <p>應用於田間的離網型風光互補發電裝置，以螺旋形垂直軸風機搭配雙軸追日太陽能板，為環境感測與無線模組供電。工業設計系團隊負責外觀與結構，<b>本人負責整套資訊系統</b>：追日控制、量測上傳、雲端後端與即時儀表板。</p>
       <ul class="stack"><li>C/C++（ESP32）</li><li>INA219・BME280</li><li>Flask</li><li>SSE</li><li>PostgreSQL</li><li>React + TypeScript</li><li>pytest</li><li>Docker</li></ul>
       <ul class="pts">
-        <li>4 顆光敏電阻比較亮度，2 顆伺服馬達調整方位與仰角，天黑自動回位</li>
-        <li>伺服器用 Server-Sent Events 主動推送，儀表板不必輪詢；多台裝置、離線自動標示</li>
-        <li>上傳需金鑰、輸入白名單與上限、開發端點預設關閉，11 個自動化測試</li>
+        <li>以 4 顆光敏電阻比較光強、2 顆伺服馬達調整方位角與仰角，入夜自動歸位</li>
+        <li>以 Server-Sent Events 即時推送資料，免輪詢；支援多裝置管理與離線狀態偵測</li>
+        <li>裝置上傳採金鑰驗證，輸入欄位白名單與範圍檢查，開發用端點預設關閉；11 項自動化測試</li>
       </ul>
       <a class="btn" href="https://github.com/changyen26/wind-solar-iot-monitor">GitHub 原始碼</a>
     </div>
@@ -168,12 +168,12 @@ footer{border-top:2px solid var(--ink)}
     <div>
       <div class="tag">物聯網 × 全端　·　醫療</div>
       <h2>智慧醫療 IoT 監測系統</h2>
-      <p>刷 RFID 卡辨識身分，量測心率、血壓、體溫、血氧後上傳雲端，由規則式專家系統即時判斷風險並產生警報。病患看自己的趨勢，醫生在管理端看所有病患、處理警報。</p>
+      <p>以 RFID 識別使用者身分，量測心率、血壓、體溫與血氧並上傳雲端，由規則式專家系統即時評估風險並發出警報。病患端檢視個人趨勢，醫師端集中管理病患與警報。</p>
       <ul class="stack"><li>RFID</li><li>Flask</li><li>JWT</li><li>SQLite</li><li>React</li><li>Chart.js</li><li>pytest</li></ul>
       <ul class="pts">
-        <li>專家系統 19 條規則：單項（心率、血壓、體溫、血氧）、組合（心血管高風險、感染徵兆、休克風險）與趨勢判斷，每則警報附建議、解釋與信心度</li>
-        <li>權限分病患與醫生，病患只能看自己的資料；裝置上傳用金鑰，不回傳密碼雜湊</li>
-        <li>瀏覽器內建 IoT 裝置模擬器，模擬「刷卡 → 量測 → 上傳」完整流程；15 個自動化測試</li>
+        <li>專家系統共 19 條規則，涵蓋單項指標、組合判斷（心血管高風險、感染徵兆、休克風險）與趨勢分析，每則警報附建議、判斷依據與信心度</li>
+        <li>以 JWT 區分病患與醫師權限，病患僅能存取本人資料；裝置上傳採金鑰驗證</li>
+        <li>內建瀏覽器端 IoT 裝置模擬器，可重現「識別 → 量測 → 上傳」完整流程；15 項自動化測試</li>
       </ul>
       <a class="btn" href="https://github.com/changyen26/smart-medical-iot-monitor">GitHub 原始碼</a>
     </div>
@@ -185,13 +185,13 @@ footer{border-top:2px solid var(--ink)}
 
   <section class="proj">
     <div>
-      <div class="tag">後端　·　效能實驗</div>
-      <h2>Flask、FastAPI、Fastify 同一支 API 實測</h2>
-      <p>以一支真實規模的列表 API 為題（133 筆、約 340KB JSON），用三種框架寫出輸出逐字相同的版本，同機器、同資料庫，10／100／500 併發各跑 3 輪取中位數。</p>
+      <div class="tag">後端　·　效能測試</div>
+      <h2>Flask、FastAPI、Fastify 後端框架效能比較</h2>
+      <p>以真實規模的列表 API（133 筆、約 340 KB JSON）為測試對象，三種框架實作輸出完全一致的版本，於相同主機與資料庫下，分別以 10／100／500 併發各測 3 輪取中位數。</p>
       <ul class="pts">
-        <li>瓶頸在回應資料量和資料庫：同一個 Flask，單筆每秒 1,143 次，列表只剩 78 次</li>
-        <li>FastAPI 預設寫法回大型 JSON 時卡住事件迴圈，比 Flask 慢 30%；改一行直接回 JSONResponse，吞吐 +50%</li>
-        <li>Fastify 單筆查詢是 Flask 的 12 倍，但記憶體用量多 6 倍</li>
+        <li>瓶頸在回應資料量與資料庫：同一 Flask 服務，單筆查詢 1,143 req/s，列表僅 78 req/s</li>
+        <li>FastAPI 預設序列化大型 JSON 時阻塞事件迴圈，較 Flask 慢 30%；改以 JSONResponse 直接回傳後吞吐量提升 50%</li>
+        <li>Fastify 單筆查詢吞吐量為 Flask 的 12 倍，記憶體用量則為 6 倍</li>
       </ul>
       <a class="btn" href="https://github.com/changyen26/backend-framework-benchmark">GitHub 報告與程式</a>
     </div>
@@ -215,16 +215,16 @@ footer{border-top:2px solid var(--ink)}
     <div>
       <div class="tag">全端　·　正式上線維運</div>
       <h2>三套正式上線的全端系統</h2>
-      <p>從架構設計、開發、測試到部署維運一手包辦，善用 AI 協作加快開發。</p>
+      <p>負責架構設計、開發、測試至部署維運的完整流程，並導入 AI 輔助開發提升效率。</p>
       <ul class="pts">
         <li><b>內部 ERP</b>（Flask、MySQL、React）：約 27 個模組、超過 500 支 API、近 1,000 個自動化測試</li>
-        <li><b>宮廟信仰平台</b>（共同開發）：一支 Flask 後端供三個 Next.js 前端，約 450 支 API</li>
+        <li><b>宮廟信仰平台</b>（共同開發）：單一 Flask 後端支援三個 Next.js 前端，約 450 支 API</li>
         <li><b>多品牌電商</b>：約 116 支 API、約 900 個測試，串接 LINE Pay 與電子發票</li>
       </ul>
     </div>
     <div class="cols">
-      <div class="panel"><h3>品質與測試</h3><p class="note" style="margin:0">ERP 近 1,000、電商約 900 個自動化測試，合併前跑完整測試；資安測試、權限檢查、操作紀錄。</p></div>
-      <div class="panel"><h3>基礎設施</h3><p class="note" style="margin:0">Docker 部署於自管 VPS，前面接 Cloudflare；每日備份並定期做還原演練，Sentry 錯誤監控。</p></div>
+      <div class="panel"><h3>品質與測試</h3><p class="note" style="margin:0">ERP 近 1,000 項、電商約 900 項自動化測試，合併前執行完整測試；含資安測試、權限控管與操作稽核紀錄。</p></div>
+      <div class="panel"><h3>基礎設施</h3><p class="note" style="margin:0">以 Docker 部署於自管 VPS，前端經 Cloudflare；每日備份並定期還原演練，Sentry 錯誤監控。</p></div>
     </div>
   </section>
 
@@ -232,7 +232,7 @@ footer{border-top:2px solid var(--ink)}
     <div>
       <div class="tag">感測器研發　·　學校專題</div>
       <h2>壓電複合材料感測器</h2>
-      <p>可彎曲的壓電薄膜做成撞擊感測器，塗覆在機身外殼偵測鳥擊與硬物撞擊，不增加機體負擔、不改變原結構。這是我的第一件發明，大學在高銘政、鄭煜輝老師指導下完成，已取得新型專利 M655946。</p>
+      <p>以可撓式壓電薄膜製成撞擊感測器，塗覆於機身外殼以偵測鳥擊與異物撞擊，不增加機體負擔亦不改變原結構。為本人第一件發明，於大學期間在高銘政、鄭煜輝教授指導下完成，已取得新型專利 M655946。</p>
       <a href="https://n.yam.com/Article/20241203836138">媒體報導（2024-12-03）</a>
     </div>
     <dl class="award panel">
@@ -247,11 +247,11 @@ footer{border-top:2px solid var(--ink)}
     <div>
       <div class="tag"><i>研發作品</i>　·　電池安全</div>
       <h2>柔性壓電薄膜式鋰電膨脹與熱失控預警系統</h2>
-      <p>鋰電池在熱失控起火之前，外殼會先微微膨脹。這套系統把柔性壓電薄膜貼在電池上偵測膨脹，再配合溫度監測與邊緣運算，在熱失控發生前就發出預警。可用在航空、電動載具、大眾運輸與居家儲能。</p>
+      <p>鋰電池在熱失控前會出現外殼微幅膨脹。本系統以柔性壓電薄膜偵測電池膨脹，結合溫度監測與邊緣運算，於熱失控發生前即時預警，適用於航空、電動載具、大眾運輸與儲能設備。</p>
       <ul class="pts">
         <li>2026 第 37 屆 ITEX 馬來西亞國際發明展 <b>金牌</b>；第 19 屆創意好點子 銅獎</li>
         <li>發明專利申請中（115118710）</li>
-        <li>與巫俊緯、陳威廷、林志杰共同研發；指導：高銘政所長、林子怡老師</li>
+        <li>共同發明人：巫俊緯、陳威廷、林志杰；指導：高銘政所長、林子怡老師</li>
       </ul>
     </div>
     <img class="pic" src="img/battery-itex.jpg" alt="2026 ITEX 展位，鋰電膨脹與熱失控預警系統獲金牌" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;width:100%">
@@ -261,11 +261,11 @@ footer{border-top:2px solid var(--ink)}
     <div>
       <div class="tag"><i>研發作品</i>　·　水資源　·　與工業設計系合作</div>
       <h2>清塑使者：光催化微塑膠智慧降解裝置</h2>
-      <p>漂浮在水面上的無動力裝置：白天靠太陽光、夜間用 UV 燈，全天候以光催化讓水中的微塑膠逐步分解成二氧化碳與水。裝置內建 GPS 定位，可以用 App 遠端監測。</p>
+      <p>無動力水面漂浮式裝置，日間利用太陽光、夜間以 UV 光源驅動光催化反應，全天候將水中微塑膠逐步礦化為二氧化碳與水；內建 GPS 定位，可透過 App 遠端監測。</p>
       <ul class="pts">
         <li>2026 第 37 屆 ITEX 馬來西亞國際發明展 <b>金牌</b>；第 19 屆創意好點子 優選</li>
         <li>發明專利申請中（115118711）</li>
-        <li>與工設系何子喻、張至宸、許絜茹共同研發；指導：高銘政所長、鄭煜輝院長</li>
+        <li>共同發明人：何子喻、張至宸、許絜茹（工業設計系）；指導：高銘政所長、鄭煜輝院長</li>
       </ul>
     </div>
     <img class="pic" src="img/microplastic-itex.jpg" alt="2026 ITEX 展位上的清塑使者漂浮裝置與團隊" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%">
@@ -274,8 +274,8 @@ footer{border-top:2px solid var(--ink)}
   <section class="proj">
     <div>
       <div class="tag">物聯網　·　實體連網</div>
-      <h2>NFC：手機一碰就連上服務</h2>
-      <p>員工手機碰門口 NFC 貼紙即完成打卡（綁定裝置免登入、附位置紀錄）；平安符內嵌 NFC，一碰開啟個人頁。貼紙只寫一個網址，顯示什麼由伺服器決定，寫一次永遠不用重寫。</p>
+      <h2>NFC 感應式服務</h2>
+      <p>員工以手機感應 NFC 標籤完成打卡（綁定裝置免登入，並記錄位置）；平安符內嵌 NFC，感應即開啟個人頁面。標籤僅寫入固定網址，內容由伺服器端決定，部署後無需重新寫入。</p>
     </div>
     <ul class="stack" style="align-self:center"><li>NTAG213</li><li>Flask REST API</li><li>MySQL</li><li>Next.js</li><li>LINE Login</li><li>地理位置驗證</li></ul>
   </section>
@@ -283,7 +283,7 @@ footer{border-top:2px solid var(--ink)}
 
   <section class="sec" id="research">
     <div class="tag">研究與發明</div>
-    <h2>從感測材料到系統</h2>
+    <h2>研究成果：論文與專利</h2>
     <div class="cols" style="margin-bottom:16px">
       <figure style="margin:0"><img class="pic" src="img/honor-group.jpg" alt="2026 年 1 月 22 日獲總統接見表揚大合照" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2026.01.22 獲總統接見表揚</figcaption></figure>
       <figure style="margin:0"><img class="pic" src="img/award-iiic-2023.jpg" alt="2023 第 14 屆 IIIC 國際創新發明競賽金牌頒獎" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption class="note" style="margin-top:6px">2023 第 14 屆 IIIC，第一面國際金牌</figcaption></figure>
@@ -299,7 +299,7 @@ footer{border-top:2px solid var(--ink)}
           <dt>2025.05</dt><dd>Integrated Smart Agriculture Architecture Design and System Implementation Based on Modular Control and Environmental Monitoring Technology<small>DLT 2025・第 3 作者</small></dd>
           <dt>2024.05</dt><dd>快速熱退火技術製備半導體氧化鋅薄膜之特性研究<small>DLT 2024・第 4 作者</small></dd>
         </dl>
-        <p class="note" style="margin:12px 0 0">另 1 篇公共安全主題（IEEE ICASI 2026・第 3 作者），因相關專利申請中暫不列出。</p>
+        <p class="note" style="margin:12px 0 0">另有 1 篇（IEEE ICASI 2026・第 3 作者）因相關專利申請中，暫不公開。</p>
       </div>
       <div class="panel">
         <h3>專利</h3>
@@ -360,7 +360,7 @@ footer{border-top:2px solid var(--ink)}
         <dt>2025.08–</dt><dd>中山科學研究院產學計畫　助理研究員<small>電池標準設計</small></dd>
         <dt>2025.06–</dt><dd>國科會專題研究計畫　研究助理<small>奈米線陣列壓電感測器於機器人觸覺感知</small></dd>
         <dt>2025.09–2026.01</dt><dd>朝陽科技大學　教學助理</dd>
-        <dt>2024.12–2026.01</dt><dd>朝陽科技大學產學中心　工讀生<small>協助辦理工作坊、帶學員分組討論</small></dd>
+        <dt>2024.12–2026.01</dt><dd>朝陽科技大學產學中心　工讀生<small>協助辦理工作坊與帶領分組討論</small></dd>
       </dl>
       <dl class="tl panel">
         <dt>2025.08–</dt><dd>朝陽科技大學　航空科技研究所　碩士班</dd>
@@ -370,8 +370,8 @@ footer{border-top:2px solid var(--ink)}
     </div>
   </section>
   <section class="sec">
-    <div class="tag">媒體報導</div>
-    <h2>研究走出實驗室之後</h2>
+    <div class="tag">Media</div>
+    <h2>媒體報導</h2>
     <dl class="tl panel">
       <dt>2026.05.27</dt><dd>馬國ITEX展 朝陽科大奪2金2銀<small>工商時報</small></dd>
       <dt>2026.05.25</dt><dd>朝陽科大展現跨域研發實力 馬來西亞國際發明展勇奪2金2銀<small>自由時報 A10</small></dd>
@@ -385,7 +385,7 @@ footer{border-top:2px solid var(--ink)}
 </div></main>
 
 <footer class="band"><div class="wrap top">
-  <div><h2 style="margin:0">一起把硬體接上雲端</h2></div>
+  <div><h2 style="margin:0">歡迎聯繫交流</h2></div>
   <a class="btn solid" href="https://github.com/changyen26">github.com/changyen26</a>
 </div></footer>
 </body>
